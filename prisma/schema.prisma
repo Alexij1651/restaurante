@@ -1,0 +1,50 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Camarero {
+  id        Int      @id @default(autoincrement())
+  nombre    String
+  turno     String?
+  telefono  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  foto      String?
+  mesas     Mesa[]
+
+  @@map("camareros")
+}
+
+model Mesa {
+  id          Int        @id @default(autoincrement())
+  nombre      String
+  descripcion String?
+  fecha_alta  DateTime?
+  foto        String?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  camareroId  Int?
+  camarero    Camarero?  @relation(fields: [camareroId], references: [id])
+  productos   Producto[] @relation("MesaToProducto")
+
+  @@map("mesas")
+}
+
+model Producto {
+  id          Int      @id @default(autoincrement())
+  nombre      String
+  categoria   String?
+  descripcion String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  precio      Float?
+  foto        String?
+  mesas       Mesa[]   @relation("MesaToProducto")
+
+  @@map("productos")
+}

@@ -7,7 +7,6 @@ export default function Error({ error, reset }) {
     useEffect(() => {
         console.error(error);
     }, [error]);
-
     return (
         <main className="min-h-screen flex items-center justify-center bg-stone-950 px-6 text-white">
             <div className="w-full max-w-lg text-center">

@@ -1,4 +1,4 @@
-'use client'   // <---- IMPORTANTE
+'use client'
 
 import { Form, Button, CreateIcon, DeleteIcon, Modal, UpdateIcon, ViewIcon, Prefetch } from "@/components/simpleui";
 import { createCamarero, deleteCamarero, updateCamarero } from "@/lib/actions/camareros";

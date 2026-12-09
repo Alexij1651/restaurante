@@ -1,13 +1,10 @@
-'use client'   // <---- IMPORTANTE
+'use client'
 
 import { Form, Button, CreateIcon, DeleteIcon, Modal, UpdateIcon, ViewIcon, Prefetch } from "@/components/simpleui";
 import { createMesa, deleteMesa, updateMesa } from "@/lib/actions/mesas";
 import Image from 'next/image';
 import { defaultImage } from '@/lib/constants';
 import { ViewTransition } from "react";
-// import { ViewTransition } from "react";
-
-
 
 const fields = (data) => [
     {

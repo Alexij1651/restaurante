@@ -1,20 +1,7 @@
-"use client"; // <---- IMPORTANTE
+"use client";
 
-import {
-  Form,
-  Button,
-  CreateIcon,
-  DeleteIcon,
-  Modal,
-  UpdateIcon,
-  ViewIcon,
-  Prefetch,
-} from "@/components/simpleui";
-import {
-  createProducto,
-  deleteProducto,
-  updateProducto,
-} from "@/lib/actions/productos";
+import {Form,Button,CreateIcon,DeleteIcon,Modal,UpdateIcon,ViewIcon,Prefetch} from "@/components/simpleui";
+import {createProducto,deleteProducto,updateProducto} from "@/lib/actions/productos";
 import Image from "next/image";
 import { defaultImage } from "@/lib/constants";
 import { ViewTransition } from "react";

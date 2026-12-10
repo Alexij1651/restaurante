@@ -194,9 +194,10 @@ export const CardProducto = ({ prefix, data, actions }) => (
 export const Card2Producto = ({ prefix, data, actions }) => (
   <div className="p-4 xl:p-2 flex flex-col xl:items-center xl:flex-row gap-2 bg-stone-50 dark:bg-stone-800 border border-stone-100 dark:border-stone-600 not-xl:rounded-md not-xl:shadow-md not-xl:shadow-current/20 xl:bg-inherit xl:dark:bg-inherit">
     <Prefetch href={prefix && `${prefix}/${data.id}`}>
-      <div
-        className={`place-self-stretch p-2 xl:p-0 xl:grid xl:grid-cols-[2fr_3fr_1fr] xl:border-none xl:rounded-none xl:items-center xl:gap-4`}
-      >
+      <div className={`place-self-stretch p-2 xl:p-0 xl:grid xl:grid-cols-[2fr_3fr_1fr] xl:border-none xl:rounded-none xl:items-center xl:gap-4`}>
+         <ViewTransition name={`mesa-foto-${data.id}`}>
+            <Image src={data.foto || defaultImage} alt={data.nombre || 'mesa'} width={80} height={80} className="object-cover rounded-md shadow-sm xl:size-10" />
+          </ViewTransition>
         <div className="font-semibold ">{data.nombre}</div>
 
         <div className="text-sm text-stone-500 dark:text-stone-300">
